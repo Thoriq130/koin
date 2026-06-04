@@ -1,0 +1,432 @@
+/* ============================================================
+   FinSmart UMKM — Components v2.0 (Simplified)
+   Page-specific component styles
+   ============================================================ */
+
+/* ============================================================
+   LOGO SVG ICON
+   ============================================================ */
+.logo-icon {
+  width: 36px; height: 36px;
+  border-radius: 10px;
+}
+
+/* ============================================================
+   PAGE TITLE DECORATION
+   ============================================================ */
+.page-title {
+  position: relative;
+}
+.page-title strong, .page-title span.accent {
+  color: var(--primary);
+}
+
+/* ============================================================
+   CHART CARDS — Premium header
+   ============================================================ */
+.chart-card .card-header,
+.recent-tx-card .card-header {
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border-base);
+  margin-bottom: 20px;
+}
+
+/* ============================================================
+   DATA TABLE — striped look
+   ============================================================ */
+.data-table tbody tr:nth-child(even) {
+  background: rgba(255,255,255,0.012);
+}
+[data-theme="light"] .data-table tbody tr:nth-child(even) {
+  background: rgba(99,102,241,0.02);
+}
+
+/* ============================================================
+   REPORT SECTION TITLE
+   ============================================================ */
+.report-section-title {
+  border-left: 3px solid var(--primary);
+  background: #F1F5F9;
+}
+
+/* ============================================================
+   MODAL — Input dark override
+   ============================================================ */
+.modal-box .form-group input,
+.modal-box .form-group select,
+.modal-box .form-group textarea {
+}
+[data-theme="light"] .modal-box .form-group input,
+[data-theme="light"] .modal-box .form-group select,
+[data-theme="light"] .modal-box .form-group textarea {
+}
+
+/* ============================================================
+   SIDEBAR NAV — Logo glow animation
+   ============================================================ */
+.logo-icon-splash svg {
+  filter: drop-shadow(0 0 16px rgba(99,102,241,0.6));
+}
+.logo-mark svg {
+  filter: drop-shadow(0 0 10px rgba(99,102,241,0.4));
+  transition: filter 0.3s ease;
+}
+.logo-mark:hover svg {
+  filter: drop-shadow(0 0 18px rgba(6,182,212,0.6));
+}
+
+/* ============================================================
+   SIDEBAR FOOTER VERSION
+   ============================================================ */
+.sidebar-footer-info {
+  padding-top: 10px;
+  border-top: 1px solid var(--border-base);
+}
+
+/* ============================================================
+   HEADER — Gradient divider bottom
+   ============================================================ */
+.top-header::after {
+  content: '';
+  position: absolute; bottom: 0; left: 0; right: 0; height: 1px;
+  background: linear-gradient(90deg,
+    transparent 0%,
+    rgba(99,102,241,0.2) 30%,
+    rgba(6,182,212,0.15) 70%,
+    transparent 100%
+  );
+}
+
+/* ============================================================
+   KPI CARD — Hover glow
+   ============================================================ */
+.kpi-card:hover {
+  box-shadow: var(--shadow-md), 0 0 30px rgba(99,102,241,0.08);
+  transform: translateY(-2px);
+}
+
+/* ============================================================
+   DEBTS PAGE — Utang & Piutang Styles
+   ============================================================ */
+
+/* Debt Summary Cards */
+.debt-summary-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+.debt-summary-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-base);
+  border-radius: var(--radius-lg);
+  backdrop-filter: blur(12px);
+}
+.debt-summary-icon {
+  width: 48px; height: 48px;
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.debt-summary-icon i { width: 22px; height: 22px; color: white; }
+.debt-summary-icon.receivable { background: linear-gradient(135deg, #10B981, #059669); }
+.debt-summary-icon.payable { background: linear-gradient(135deg, #EF4444, #DC2626); }
+.debt-summary-info { flex: 1; }
+.debt-summary-label {
+  font-size: 0.8rem; color: var(--text-secondary);
+  font-weight: 500; margin-bottom: 4px;
+}
+.debt-summary-value {
+  font-size: 1.3rem; font-weight: 800;
+  font-family: var(--font-display);
+}
+.debt-summary-count {
+  font-size: 0.75rem; color: var(--text-muted);
+  margin-top: 2px;
+}
+
+/* Filter Tabs (reusable) */
+.filter-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+.filter-tab {
+  padding: 8px 20px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-base);
+  background: var(--bg-card);
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.filter-tab:hover {
+  border-color: var(--primary);
+  color: var(--primary-light);
+}
+.filter-tab.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: white;
+}
+
+/* Debt List */
+.debt-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.debt-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 20px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-base);
+  border-radius: var(--radius-lg);
+  transition: all 0.2s ease;
+}
+.debt-item:hover {
+  border-color: var(--primary);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+.debt-item.debt-paid {
+  opacity: 0.55;
+}
+.debt-item.debt-paid .debt-name {
+  text-decoration: line-through;
+}
+.debt-info { flex: 1; min-width: 0; }
+.debt-name {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+}
+.debt-note {
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  margin-bottom: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.debt-date {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+.debt-date.overdue {
+  color: var(--danger);
+  font-weight: 600;
+}
+.debt-right {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-shrink: 0;
+}
+.debt-amount {
+  font-size: 1rem;
+  font-weight: 800;
+  font-family: var(--font-display);
+  white-space: nowrap;
+}
+.debt-amount.text-green { color: var(--success); }
+.debt-amount.text-red { color: var(--danger); }
+.debt-badge {
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.debt-badge.badge-paid {
+  background: rgba(16, 185, 129, 0.15);
+  color: #10B981;
+}
+.debt-badge.badge-unpaid {
+  background: rgba(245, 158, 11, 0.15);
+  color: #F59E0B;
+}
+.debt-badge.badge-overdue {
+  background: rgba(239, 68, 68, 0.15);
+  color: #EF4444;
+}
+.debt-actions {
+  display: flex;
+  gap: 6px;
+}
+.debt-actions button {
+  width: 32px; height: 32px;
+  border-radius: 8px;
+  border: 1px solid var(--border-base);
+  background: var(--bg-elevated);
+  color: var(--text-secondary);
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.debt-actions button:hover {
+  border-color: var(--primary);
+  color: var(--primary-light);
+}
+.debt-actions button i { width: 15px; height: 15px; }
+
+/* Debt Modal (overlay reuses .modal-overlay etc.) */
+
+/* ============================================================
+   REPORT PAGE — Simplified
+   ============================================================ */
+.report-section {
+  margin-bottom: 20px;
+}
+.report-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(148,163,184,0.08);
+  font-size: 0.875rem;
+}
+.report-row.total {
+  font-weight: 800;
+  padding-top: 12px;
+  margin-top: 4px;
+  border-top: 2px solid var(--border-base);
+  border-bottom: none;
+}
+.report-row.grand-total {
+  font-weight: 900;
+  font-size: 1.05rem;
+  padding: 16px 0;
+  border-top: 3px double var(--border-base);
+  border-bottom: none;
+  margin-top: 8px;
+}
+.report-label { color: var(--text-secondary); }
+.report-value { font-weight: 600; font-family: var(--font-display); }
+.amount-positive { color: var(--success); }
+.amount-negative { color: var(--danger); }
+.divider {
+  border: none;
+  border-top: 1px solid var(--border-base);
+  margin: 16px 0;
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 768px) {
+  .debt-summary-grid { grid-template-columns: 1fr; }
+  .debt-item { flex-direction: column; align-items: flex-start; gap: 12px; }
+  .debt-right { width: 100%; justify-content: space-between; }
+}
+
+/* ============================================================
+   PRINT STYLES
+   ============================================================ */
+@media print {
+  .sidebar, .top-header, .page-actions, .modal-overlay, .toast-container,
+  .glow-orb, .filter-tabs, .page-header .btn-primary, .page-header .btn-secondary,
+  .debt-actions { display: none !important; }
+  .main-content { margin-left: 0 !important; }
+  .page-container { padding: 0 !important; }
+  body { background: white; color: black; }
+  .card { box-shadow: none; border: 1px solid #e2e8f0; }
+  .debt-item { border: 1px solid #e2e8f0; }
+}
+
+/* ============================================================
+   SCAN STRUK / RECEIPT SCANNER (INOVASI UTAMA)
+   ============================================================ */
+.scan-badge-inovasi {
+  background: linear-gradient(135deg, #F59E0B, #D97706);
+  color: white;
+  font-size: 0.65rem;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: 20px;
+  letter-spacing: 0.5px;
+  margin-left: 12px;
+  box-shadow: 0 0 10px rgba(245, 158, 11, 0.4);
+  animation: badge-pulse 2s infinite;
+}
+
+.scan-upload-area {
+  border: 2px dashed var(--border-base);
+  border-radius: var(--radius-lg);
+  padding: 40px 20px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: all 0.2s ease;
+  background: rgba(99,102,241,0.02);
+}
+.scan-upload-area:hover {
+  border-color: var(--primary);
+  background: rgba(99,102,241,0.05);
+}
+.scan-upload-icon {
+  width: 64px; height: 64px;
+  border-radius: 50%;
+  background: var(--bg-elevated);
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 16px;
+  color: var(--primary);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+.scan-upload-icon i { width: 32px; height: 32px; }
+.scan-upload-title {
+  font-size: 1.1rem; font-weight: 700; color: var(--text-primary); margin-bottom: 8px;
+}
+.scan-upload-desc {
+  font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 24px; max-width: 80%;
+}
+.scan-upload-buttons {
+  display: flex; gap: 12px;
+}
+.scan-btn {
+  display: flex; align-items: center; gap: 8px; cursor: pointer;
+}
+
+.scan-camera-view {
+  display: flex; flex-direction: column; align-items: center; gap: 16px;
+}
+#scan-video {
+  width: 100%; max-height: 300px; object-fit: cover; border-radius: var(--radius-md); background: #000;
+}
+.scan-capture-btn {
+  width: 100%; justify-content: center;
+}
+
+.scan-preview-img {
+  width: 100%; max-height: 200px; object-fit: cover; border-radius: var(--radius-md); margin-bottom: 20px;
+  border: 1px solid var(--border-base);
+}
+
+.scan-processing {
+  display: flex; flex-direction: column; align-items: center; padding: 40px 0;
+}
+.scan-spinner {
+  width: 48px; height: 48px; border: 4px solid var(--border-base);
+  border-top-color: var(--primary); border-radius: 50%;
+  animation: spin 1s linear infinite; margin-bottom: 20px;
+}
+.scan-processing p { font-weight: 600; color: var(--text-primary); }
+.scan-processing .scan-processing-sub { font-size: 0.85rem; color: var(--text-muted); font-weight: 400; margin-top: 4px; }
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.scan-result-header {
+  display: flex; align-items: center; gap: 10px; background: rgba(16, 185, 129, 0.1);
+  padding: 12px 16px; border-radius: var(--radius-md); border: 1px solid rgba(16, 185, 129, 0.2);
+  margin-bottom: 20px; color: var(--text-primary); font-weight: 600; font-size: 0.9rem;
+}

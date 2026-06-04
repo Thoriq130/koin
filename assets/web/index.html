@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FinSmart UMKM — Pembukuan Usaha Sederhana</title>
+  <meta name="description" content="Aplikasi pembukuan sederhana untuk UMKM Indonesia. Catat transaksi, kelola utang-piutang, dan lihat laporan keuangan otomatis." />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+</head>
+<body>
+  <!-- Splash Screen -->
+  <div id="splash-screen" class="splash-screen">
+    <div class="splash-content">
+      <div class="splash-logo">
+        <div class="logo-icon-splash">
+          <svg width="56" height="56" viewBox="0 0 56 56" fill="none">
+            <rect width="56" height="56" rx="16" fill="#2563EB"/>
+            <path d="M14 28L22 20L30 26L42 14" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="14" cy="28" r="3" fill="white"/>
+            <circle cx="22" cy="20" r="3" fill="white"/>
+            <circle cx="30" cy="26" r="3" fill="white"/>
+            <circle cx="42" cy="14" r="3" fill="white"/>
+          </svg>
+        </div>
+        <div class="splash-text">
+          <span class="splash-brand">FinSmart</span>
+          <span class="splash-sub">UMKM</span>
+        </div>
+      </div>
+      <p class="splash-tagline">Pembukuan Usaha Sederhana & Cerdas</p>
+      <div class="splash-loader">
+        <div class="loader-bar"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- App Shell -->
+  <div id="app" class="app-shell hidden">
+    <!-- Sidebar -->
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-header">
+        <div class="logo-mark">
+          <svg width="56" height="56" viewBox="0 0 56 56" fill="none" class="logo-icon">
+            <rect width="56" height="56" rx="16" fill="#2563EB"/>
+            <path d="M14 28L22 20L30 26L42 14" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="14" cy="28" r="3" fill="white"/>
+            <circle cx="22" cy="20" r="3" fill="white"/>
+            <circle cx="30" cy="26" r="3" fill="white"/>
+            <circle cx="42" cy="14" r="3" fill="white"/>
+          </svg>
+          <div class="logo-text">
+            <span class="brand-name">FinSmart</span>
+            <span class="brand-tag">UMKM</span>
+          </div>
+        </div>
+        <button id="sidebar-toggle" class="sidebar-toggle-btn" aria-label="Toggle sidebar">
+          <i data-lucide="panel-left-close"></i>
+        </button>
+      </div>
+
+      <div class="business-card">
+        <div class="business-avatar">WM</div>
+        <div class="business-info">
+          <p class="business-name">Warung Makan Bu Sari</p>
+          <p class="business-type">Kuliner • Aktif</p>
+        </div>
+        <span class="status-dot"></span>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-section-label">Menu Utama</div>
+        <a href="#" class="nav-item active" data-page="dashboard" id="nav-dashboard">
+          <i data-lucide="layout-dashboard"></i>
+          <span>Dashboard</span>
+        </a>
+        <a href="#" class="nav-item" data-page="transactions" id="nav-transactions">
+          <i data-lucide="receipt"></i>
+          <span>Transaksi</span>
+        </a>
+        <a href="#" class="nav-item" data-page="debts" id="nav-debts">
+          <i data-lucide="handshake"></i>
+          <span>Utang & Piutang</span>
+        </a>
+        <a href="#" class="nav-item" data-page="reports" id="nav-reports">
+          <i data-lucide="file-bar-chart"></i>
+          <span>Laporan</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+
+        <div class="sidebar-footer-info">
+          <p class="footer-version">FinSmart v2.0</p>
+          <p class="footer-copy">© 2025 Smart Finance</p>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content" id="main-content">
+      <!-- Top Header Bar -->
+      <header class="top-header">
+        <div class="header-left">
+          <button id="mobile-menu-btn" class="mobile-menu-btn">
+            <i data-lucide="menu"></i>
+          </button>
+          <div class="breadcrumb" id="breadcrumb">
+            <span>Dashboard</span>
+          </div>
+        </div>
+        <div class="header-right">
+          <div class="header-user">
+            <div class="user-avatar-sm">BS</div>
+            <div class="user-info-sm">
+              <p class="user-name-sm">Bu Sari</p>
+              <p class="user-role-sm">Pemilik</p>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Page Content -->
+      <div class="page-container" id="page-container">
+        <!-- Pages will be rendered by JavaScript -->
+      </div>
+    </main>
+  </div>
+
+  <!-- Transaction Modal -->
+  <div id="transaction-modal" class="modal-overlay hidden">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3><i data-lucide="plus-circle"></i> Tambah Transaksi</h3>
+        <button class="modal-close" id="close-modal"><i data-lucide="x"></i></button>
+      </div>
+      <form id="transaction-form" class="modal-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Tipe Transaksi</label>
+            <div class="type-toggle">
+              <button type="button" class="type-btn active" data-type="income" id="type-income">
+                <i data-lucide="trending-up"></i> Pemasukan
+              </button>
+              <button type="button" class="type-btn" data-type="expense" id="type-expense">
+                <i data-lucide="trending-down"></i> Pengeluaran
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="tx-description">Keterangan</label>
+            <input type="text" id="tx-description" placeholder="Contoh: Penjualan Nasi Goreng" required />
+          </div>
+        </div>
+        <div class="form-row two-col">
+          <div class="form-group">
+            <label for="tx-amount">Jumlah (Rp)</label>
+            <input type="number" id="tx-amount" placeholder="0" required />
+          </div>
+          <div class="form-group">
+            <label for="tx-date">Tanggal</label>
+            <input type="date" id="tx-date" required />
+          </div>
+        </div>
+        <div class="form-row two-col">
+          <div class="form-group">
+            <label for="tx-category">Kategori</label>
+            <select id="tx-category">
+              <option value="sales">Penjualan</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="tx-payment">Metode Bayar</label>
+            <select id="tx-payment">
+              <option value="cash">Tunai</option>
+              <option value="transfer">Transfer Bank</option>
+              <option value="qris">QRIS</option>
+            </select>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn-secondary" id="cancel-modal">Batal</button>
+          <button type="submit" class="btn-primary">
+            <i data-lucide="save"></i> Simpan
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="bottom-nav" id="bottom-nav">
+    <a href="#" class="bottom-nav-item nav-item active" data-page="dashboard">
+      <i data-lucide="layout-dashboard"></i>
+      <span>Beranda</span>
+    </a>
+    <a href="#" class="bottom-nav-item nav-item" data-page="transactions">
+      <i data-lucide="receipt"></i>
+      <span>Transaksi</span>
+    </a>
+    <a href="#" class="bottom-nav-item nav-item" data-page="debts">
+      <i data-lucide="handshake"></i>
+      <span>Utang</span>
+    </a>
+    <a href="#" class="bottom-nav-item nav-item" data-page="reports">
+      <i data-lucide="file-bar-chart"></i>
+      <span>Laporan</span>
+    </a>
+  </nav>
+
+  <!-- Toast Notifications -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- Scripts -->
+  <script src="js/data.js"></script>
+  <script src="js/prive.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script src="js/transactions.js"></script>
+  <script src="js/debts.js"></script>
+  <script src="js/reports.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
